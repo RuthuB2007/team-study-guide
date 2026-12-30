@@ -1,6 +1,8 @@
+
 name: Document CI
 
-on: [push]
+on:
+  push:
 
 jobs:
   document-check:
@@ -19,4 +21,5 @@ jobs:
           test -f .github/workflows/document-check.yml
 
       - name: Check approved status
-        run: grep -Fxq "Status: Approved" project-plan.txt
+        run: |
+          grep -Fxq "Status: Approved" project-plan.txt
