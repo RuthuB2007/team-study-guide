@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if git diff --cached --check
+then
+    echo "PASS: staged document checks passed."
+    exit 0
+else
+    echo "BLOCKED: remove trailing spaces, save, and stage again."
+    exit 1
+fi

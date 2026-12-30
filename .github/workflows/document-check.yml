@@ -1,0 +1,22 @@
+name: Document CI
+
+on: [push]
+
+jobs:
+  document-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          test -f README.md
+          test -f project-plan.txt
+          test -f .gitattributes
+          test -f .githooks/pre-commit
+          test -f .github/workflows/document-check.yml
+
+      - name: Check approved status
+        run: grep -Fxq "Status: Approved" project-plan.txt
